@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-swarm-strands-evaluator"
+version = "0.1.0"
+description = "Production-grade evaluation for Strands SDK multi-agent swarms"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Muthaheera Yasmeena"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+    "strands-sdk>=0.1.0",
+    "strands-evals>=0.1.0",
+    "pyyaml>=6.0.0",
+    "anthropic>=0.18.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+strands-eval = "strands_evaluator.cli:main"

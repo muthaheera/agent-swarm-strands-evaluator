@@ -1,0 +1,22 @@
+# Example: Production Evaluation
+# Comprehensive evaluation with all features
+
+swarm:
+  module: swarm
+  factory: create_swarm
+  init_args:
+    enable_telemetry: true
+
+tests:
+  - manual: test_cases.json
+  - generate: 50
+  - simulate: 20
+
+evaluators:
+  - strands_builtin
+  - custom:
+      model: claude-opus-4-20250514
+      dimensions: [domain_expertise, user_satisfaction, production_readiness]
+
+output: production_eval
+pass_threshold: 0.90

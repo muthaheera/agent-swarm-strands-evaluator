@@ -1,0 +1,17 @@
+# Example: Quick Dev Testing
+# Fastest setup for development iteration
+
+swarm:
+  module: swarm
+  class: SpaceMissionSwarm
+  init_args:
+    enable_telemetry: true
+
+tests:
+  - manual: test_cases.json
+
+evaluators:
+  - custom:
+      dimensions: [accuracy, helpfulness]
+
+output: dev_results
